@@ -1,0 +1,15 @@
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      vocceApiBase:
+        type: string
+        title: VOCCE_API_BASE
+        description: Override the vocce backend endpoint (optional, defaults to the hosted API).
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'vocce-transcribe-mcp'],
+      env: config.vocceApiBase ? { VOCCE_API_BASE: config.vocceApiBase } : {}
+    })
