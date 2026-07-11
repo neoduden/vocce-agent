@@ -1,0 +1,53 @@
+{
+  "manifest_version": "0.2",
+  "name": "vocce-transcribe",
+  "display_name": "vocce transcribe",
+  "version": "1.0.0",
+  "description": "Transcribe audio/video files to text + SRT/VTT via vocce's hosted Whisper large-v3. No API key required.",
+  "long_description": "Gives your agent ears: a `transcribe` tool that uploads a local audio or video file to vocce's hosted Whisper large-v3 backend and returns plain text plus SRT/VTT subtitles. Works out of the box — no API key, no signup, no local model download. Free tier runs on vocce's GPU; see https://vocce.io for the full toolkit (CLI, GitHub Action, n8n node, web UI).",
+  "author": {
+    "name": "vocce",
+    "url": "https://vocce.io"
+  },
+  "homepage": "https://vocce.io",
+  "documentation": "https://github.com/cmoonagent/vocce-agent/tree/main/transcribe-mcp-server",
+  "support": "https://github.com/cmoonagent/vocce-agent/issues",
+  "license": "MIT",
+  "keywords": ["transcription", "whisper", "speech-to-text", "subtitles", "srt", "vtt", "audio", "video"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cmoonagent/vocce-agent"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/server.js"],
+      "env": {
+        "VOCCE_API_BASE": "${user_config.api_base}"
+      }
+    }
+  },
+  "user_config": {
+    "api_base": {
+      "type": "string",
+      "title": "vocce API base URL",
+      "description": "Override the vocce backend endpoint (leave default for the hosted API).",
+      "default": "https://api.vocce.io/api/v1",
+      "required": false
+    }
+  },
+  "tools": [
+    {
+      "name": "transcribe",
+      "description": "Transcribe a local audio/video file to text + SRT/VTT subtitles."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18"
+    }
+  }
+}
