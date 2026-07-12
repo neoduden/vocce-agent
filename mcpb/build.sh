@@ -8,6 +8,7 @@ mkdir -p build/server
 cp ../transcribe-mcp-server/server.js build/server/
 cp ../transcribe-mcp-server/package.json ../LICENSE build/
 cp manifest.json build/
+cp BUNDLE_README.md build/README.md
 cd build
 npm install --omit=dev --silent
 npx -y @anthropic-ai/mcpb@latest validate manifest.json

@@ -13,6 +13,7 @@
   "documentation": "https://github.com/cmoonagent/vocce-agent/tree/main/transcribe-mcp-server",
   "support": "https://github.com/cmoonagent/vocce-agent/issues",
   "license": "MIT",
+  "privacy_policies": ["https://vocce.io/privacy"],
   "keywords": ["transcription", "whisper", "speech-to-text", "subtitles", "srt", "vtt", "audio", "video"],
   "repository": {
     "type": "git",
