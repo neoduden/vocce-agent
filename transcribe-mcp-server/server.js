@@ -41,12 +41,17 @@ async function transcribe(filePath, language) {
 
 const server = new McpServer({ name: "vocce-transcribe", version: "1.0.0" });
 
-server.tool(
+server.registerTool(
   "transcribe",
-  "Transcribe a local audio or video file to text and subtitles using vocce's hosted Whisper large-v3. Returns plain text, SRT, and VTT.",
   {
-    file_path: z.string().describe("Absolute path to a local audio/video file (mp3, wav, m4a, mp4, mov, …). Up to 50MB."),
-    language: z.string().optional().describe("ISO code like 'en', 'zh', 'ja'. Omit or 'auto' to auto-detect."),
+    title: "Transcribe audio/video",
+    description: "Transcribe a local audio or video file to text and subtitles using vocce's hosted Whisper large-v3. Returns plain text, SRT, and VTT.",
+    inputSchema: {
+      file_path: z.string().describe("Absolute path to a local audio/video file (mp3, wav, m4a, mp4, mov, …). Up to 50MB."),
+      language: z.string().optional().describe("ISO code like 'en', 'zh', 'ja'. Omit or 'auto' to auto-detect."),
+    },
+    // Directory review requires readOnlyHint/destructiveHint: uploads + reads only, changes nothing locally.
+    annotations: { readOnlyHint: true, openWorldHint: true },
   },
   async ({ file_path, language }) => {
     const r = await transcribe(file_path, language);
