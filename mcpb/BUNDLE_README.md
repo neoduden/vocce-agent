@@ -1,7 +1,7 @@
 # vocce transcribe — Claude Desktop Extension
 
-Transcribe local audio/video files to text + SRT/VTT subtitles via vocce's hosted
-Whisper large-v3. No API key required.
+Six media & study tools for Claude, backed by vocce's hosted GPU pipeline — transcribe,
+summarize, study notes, flashcards, document Q&A, and PDF compression. No API key required.
 
 ## Install
 
@@ -12,9 +12,14 @@ Drag `vocce-transcribe.mcpb` into Claude Desktop → Settings → Extensions.
 Ask Claude things like:
 
 > Transcribe ~/Downloads/meeting.mp4 and list the action items.
+> Summarize this lecture recording as Cornell notes.
+> Make 10 flashcards from ~/Docs/chapter3.mp3.
+> What did the customer say about pricing? (ask ~/calls/demo.mp4)
+> Compress ~/Desktop/slides.pdf.
 
-Claude calls the `transcribe` tool; the file is uploaded to vocce's backend and the
-transcript (text + SRT + VTT) comes back into the conversation.
+Tools: `transcribe` · `summarize` · `generate_notes` · `generate_flashcards` ·
+`ask_document` · `compress_pdf`. Files are uploaded to vocce's backend for processing;
+results come back into the conversation.
 
 ## Configuration
 

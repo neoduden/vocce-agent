@@ -2,9 +2,9 @@
   "manifest_version": "0.2",
   "name": "vocce-transcribe",
   "display_name": "vocce transcribe",
-  "version": "1.0.0",
-  "description": "Transcribe audio/video files to text + SRT/VTT via vocce's hosted Whisper large-v3. No API key required.",
-  "long_description": "Gives your agent ears: a `transcribe` tool that uploads a local audio or video file to vocce's hosted Whisper large-v3 backend and returns plain text plus SRT/VTT subtitles. Works out of the box — no API key, no signup, no local model download. Free tier runs on vocce's GPU; see https://vocce.io for the full toolkit (CLI, GitHub Action, n8n node, web UI).",
+  "version": "1.1.0",
+  "description": "Transcribe, summarize, and study local audio/video via vocce's hosted tools. No API key required.",
+  "long_description": "Gives your agent ears and study skills: six tools backed by vocce's hosted GPU pipeline. `transcribe` turns local audio/video into text + SRT/VTT (Whisper large-v3); `summarize` produces meeting minutes, lecture notes, to-dos, or chapters; `generate_notes` writes structured study notes; `generate_flashcards` builds Q&A flashcards grounded in the source; `ask_document` answers questions about a recording or document with verbatim citations; `compress_pdf` shrinks local PDFs. Works out of the box — no API key, no signup, no local model download. Free tier runs on vocce's GPU; see https://vocce.io for the full toolkit (CLI, GitHub Action, n8n node, web UI).",
   "author": {
     "name": "vocce",
     "url": "https://vocce.io"
@@ -13,8 +13,24 @@
   "documentation": "https://github.com/cmoonagent/vocce-agent/tree/main/transcribe-mcp-server",
   "support": "https://github.com/cmoonagent/vocce-agent/issues",
   "license": "MIT",
-  "privacy_policies": ["https://vocce.io/privacy"],
-  "keywords": ["transcription", "whisper", "speech-to-text", "subtitles", "srt", "vtt", "audio", "video"],
+  "privacy_policies": [
+    "https://vocce.io/privacy"
+  ],
+  "keywords": [
+    "transcription",
+    "whisper",
+    "speech-to-text",
+    "subtitles",
+    "srt",
+    "vtt",
+    "audio",
+    "video",
+    "summarize",
+    "study-notes",
+    "flashcards",
+    "document-qa",
+    "pdf-compress"
+  ],
   "repository": {
     "type": "git",
     "url": "https://github.com/cmoonagent/vocce-agent"
@@ -24,9 +40,12 @@
     "entry_point": "server/server.js",
     "mcp_config": {
       "command": "node",
-      "args": ["${__dirname}/server/server.js"],
+      "args": [
+        "${__dirname}/server/server.js"
+      ],
       "env": {
-        "VOCCE_API_BASE": "${user_config.api_base}"
+        "VOCCE_API_BASE": "${user_config.api_base}",
+        "VOCCE_EDGE_BASE": "${user_config.edge_base}"
       }
     }
   },
@@ -37,16 +56,47 @@
       "description": "Override the vocce backend endpoint (leave default for the hosted API).",
       "default": "https://api.vocce.io/api/v1",
       "required": false
+    },
+    "edge_base": {
+      "type": "string",
+      "title": "vocce edge base URL",
+      "description": "Override the vocce edge endpoint for summaries/notes/Q&A (leave default for the hosted service).",
+      "default": "https://vocce.io/api",
+      "required": false
     }
   },
   "tools": [
     {
       "name": "transcribe",
       "description": "Transcribe a local audio/video file to text + SRT/VTT subtitles."
+    },
+    {
+      "name": "summarize",
+      "description": "Summarize a recording or text into meeting minutes, lecture notes, to-dos, or chapters."
+    },
+    {
+      "name": "generate_notes",
+      "description": "Turn a recording or text into structured study notes (outline, Cornell, key-points)."
+    },
+    {
+      "name": "generate_flashcards",
+      "description": "Generate Q&A study flashcards grounded in the source."
+    },
+    {
+      "name": "ask_document",
+      "description": "Ask questions about a recording or document; answers cite the source verbatim."
+    },
+    {
+      "name": "compress_pdf",
+      "description": "Compress a local PDF (images re-encoded, text stays crisp)."
     }
   ],
   "compatibility": {
-    "platforms": ["darwin", "win32", "linux"],
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
     "runtimes": {
       "node": ">=18"
     }
