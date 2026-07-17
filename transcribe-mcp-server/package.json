@@ -1,12 +1,20 @@
 {
   "name": "vocce-transcribe-mcp",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mcpName": "io.github.cmoonagent/vocce-agent",
-  "description": "MCP server for vocce — transcribe local audio/video to text + SRT/VTT via hosted Whisper large-v3. No API key required.",
+  "description": "MCP server for vocce's hosted media tools: transcription, summaries, study notes, flashcards, document Q&A, and PDF compression. No API key required.",
   "type": "module",
-  "bin": { "vocce-transcribe-mcp": "server.js" },
-  "files": ["server.js", "README.md", "LICENSE"],
-  "engines": { "node": ">=18" },
+  "bin": {
+    "vocce-transcribe-mcp": "server.js"
+  },
+  "files": [
+    "server.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -30,7 +38,9 @@
     "url": "git+https://github.com/cmoonagent/vocce-agent.git",
     "directory": "transcribe-mcp-server"
   },
-  "bugs": { "url": "https://github.com/cmoonagent/vocce-agent/issues" },
+  "bugs": {
+    "url": "https://github.com/cmoonagent/vocce-agent/issues"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.0.0",
     "zod": "^3.23.0"

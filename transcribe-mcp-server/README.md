@@ -1,7 +1,7 @@
-# vocce transcribe — MCP server
+# vocce media — MCP server
 
-**Transcribe any local audio or video file to text + subtitles, straight from your AI agent.**
-Powered by vocce's hosted Whisper large-v3.
+**Transcribe, summarize, take notes, make flashcards, ask questions, and compress PDFs — straight from your AI agent.**
+Powered by vocce's hosted backend (Whisper large-v3 + LLM tools).
 
 ✨ **No API key** · ☁️ **Hosted** (no model, no GPU to run) · 🆓 **Free preview**
 
@@ -20,34 +20,39 @@ Add this to your MCP client config (Claude Desktop, Cursor, Windsurf, …). Ther
 }
 ```
 
-Restart your client and the `transcribe` tool is ready.
+Restart your client and six tools are ready.
 
-## Tool
+## Tools
 
-### `transcribe`
+| Tool | What it does |
+|---|---|
+| `transcribe` | Local audio/video → text + SRT + VTT (100+ languages) |
+| `summarize` | Recording or text → meeting minutes / lecture notes / to-dos / chapters |
+| `generate_notes` | Recording or text → structured study notes (outline / cornell / key-points) |
+| `generate_flashcards` | Recording or text → 5–20 grounded Q/A flashcards |
+| `ask_document` | Ask questions about a file — answered only from the source, with verbatim citations |
+| `compress_pdf` | Local PDF → smaller PDF (light / balanced / strong), text stays crisp |
 
-Transcribe a local audio/video file to text, SRT, and VTT.
+For the content tools, pass either `file_path` (media is transcribed automatically first;
+`.txt/.md/.srt/.vtt` are read directly) or raw `text`.
 
-| Param | Type | Required | Description |
-|---|---|---|---|
-| `file_path` | string | ✅ | Absolute path to a local audio/video file (`mp3`, `wav`, `m4a`, `mp4`, `mov`, …), up to 50 MB |
-| `language` | string | — | ISO code like `en`, `zh`, `ja`. Omit or use `auto` to auto-detect |
-
-Returns JSON: `{ text, srt, vtt, language }`.
-
-**Example prompt:**
+**Example prompts:**
 
 > "Transcribe `~/Downloads/interview.mp4` and pull out the action items."
+> "Make 15 flashcards from `~/lectures/biology-week3.mp3`."
+> "Ask `~/meetings/standup.mp4`: what did we decide about the launch date?"
+> "Compress `~/Documents/report.pdf` to email size."
 
 ## Configuration
 
 | Env var | Default | Description |
 |---|---|---|
-| `VOCCE_API_BASE` | `https://api.vocce.io/api/v1` | Override the backend endpoint (self-hosted / staging) |
+| `VOCCE_API_BASE` | `https://api.vocce.io/api/v1` | Media backend (transcribe, PDF) |
+| `VOCCE_EDGE_BASE` | `https://vocce.io/api` | LLM tools (summaries, notes, cards, Q&A) |
 
 ## How it works
 
-This server is a thin client: it uploads your file to vocce's hosted backend, polls until the job is done, and hands back the result. Transcription runs on vocce's GPU — you don't download or run a model locally.
+This server is a thin client: it uploads your file to vocce's hosted backend, polls until the job is done, and hands back the result. Heavy lifting runs on vocce's GPUs — you don't download or run a model locally.
 
 ## Links
 
